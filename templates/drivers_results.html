@@ -39,154 +39,202 @@
             border-radius: 4px;
         }
 
+        /* ============================================================
+           DRIVER CARDS - STYLED EXACTLY LIKE drivers.html
+           ============================================================ */
+        
         /* responsive grid container */
         .driver-container {
             width: 95%;
             max-width: 1400px;
             margin: 0 auto;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 28px;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 350px), 1fr));
+            gap: clamp(15px, 3vw, 30px);
             justify-items: center;
             align-items: stretch;
         }
 
-        /* CARD STYLES — image as full background */
+        /* CARD — full background image, exactly like drivers.html */
         .driver-table {
+            position: relative;
             width: 100%;
-            border-radius: 24px;
+            border-radius: clamp(12px, 2vw, 20px);
             overflow: hidden;
-            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.3);
-            transition: transform 0.25s ease, box-shadow 0.3s ease;
-            background-color: #1f2a2e;  /* fallback color if image fails */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            aspect-ratio: 2 / 3;
+            max-width: 450px;
+            margin: 0 auto;
+            min-height: 500px;
             background-size: cover;
-            background-position: center center;
+            background-position: center;
             background-repeat: no-repeat;
-            /* ensure the background fully covers the card area */
-            display: flex;
-            flex-direction: column;
+            animation: fadeSlideUp 0.5s ease-out forwards;
+            opacity: 0;
         }
 
         .driver-table:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 28px 36px -14px rgba(0, 0, 0, 0.4);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
         }
 
-        /* info table overlay — appears ON TOP of image */
-        .driver-table table {
+        /* Card link overlay */
+        .card-link {
+            display: block;
             width: 100%;
-            background: rgba(10, 20, 18, 0.78);  /* deep translucent overlay */
-            backdrop-filter: blur(2.5px);
+            height: 100%;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Info Table - centered overlay with glass effect */
+        .driver-table table {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: min(85%, 300px);
+            background: rgba(0, 0, 0, 0);
+            backdrop-filter: blur(0px);
+            border-radius: clamp(10px, 2vw, 15px);
+            padding: clamp(15px, 3vw, 22px);
+            color: white;
             border-collapse: separate;
             border-spacing: 0;
-            padding: 1.2rem 1rem 1.5rem 1rem;
-            color: #ffffff;
-            border-radius: 24px;
-            /* soft border inside for extra readability */
-            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
-            transition: background 0.2s;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            box-shadow: none;
         }
 
-        /* table cells styling */
-        .driver-table td {
-            padding: 12px 8px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-            font-size: 1rem;
-            letter-spacing: 0.3px;
+        .driver-table:hover table {
+            background: rgba(0, 0, 0, 0.82);
+            backdrop-filter: blur(10px);
+            width: min(88%, 310px);
         }
 
-        /* last row without border */
-        .driver-table tr:last-child td {
+        /* Table rows and cells */
+        .driver-table tr {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            margin-bottom: clamp(10px, 2vh, 14px);
+            padding-bottom: clamp(6px, 1vh, 10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .driver-table tr:last-child {
             border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
         }
 
-        /* label styling (bold & subtle) */
+        .driver-table td {
+            padding: 0;
+            border: none;
+            font-size: clamp(0.8rem, 2.2vw, 0.95rem);
+            line-height: 1.3;
+            word-wrap: break-word;
+            background: transparent;
+            color: white;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+        }
+
+        /* Label styling - gold like drivers.html */
         .driver-table td:first-child {
             font-weight: 700;
-            width: 38%;
-            color: #f9f3c1;
-            text-shadow: 0 1px 1px rgba(0,0,0,0.4);
-            font-size: 1.02rem;
+            color: #ffd700;
+            width: auto;
+            min-width: clamp(65px, 15vw, 75px);
+            font-size: clamp(0.75rem, 2vw, 0.9rem);
+            letter-spacing: 0.5px;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.6);
+            margin-right: 6px;
         }
 
         .driver-table td:last-child {
             font-weight: 500;
-            text-shadow: 0 1px 1px rgba(0,0,0,0.3);
+            flex: 1;
         }
 
-        /* call button — vivid and accessible */
+        /* Name row - more prominent with gold border */
+        .driver-table tr:first-child {
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            margin-bottom: clamp(12px, 2.5vh, 16px) !important;
+            padding-bottom: clamp(8px, 2vh, 12px);
+            border-bottom: 2px solid #ffd700;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .driver-table tr:first-child td {
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            text-align: center;
+            justify-content: center;
+        }
+
+        .driver-table tr:first-child td:first-child {
+            font-size: clamp(0.8rem, 2.2vw, 0.95rem);
+            min-width: auto;
+            margin-right: 6px;
+        }
+
+        /* Call button - styled like map-link from drivers.html */
         .call-btn {
             display: inline-block;
-            background: linear-gradient(135deg, #1e7e34, #0f5e26);
+            background: #ff9800;
             color: white;
             text-decoration: none;
-            padding: 8px 20px;
-            border-radius: 60px;
-            font-weight: 600;
-            font-size: 0.9rem;
-            letter-spacing: 0.5px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-            transition: all 0.2s ease;
+            padding: clamp(8px, 1.8vw, 10px) clamp(12px, 2.5vw, 18px);
+            border-radius: 25px;
+            font-size: clamp(0.75rem, 2vw, 0.85rem);
+            font-weight: bold;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            border: none;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
             text-align: center;
-            border: 1px solid rgba(255, 255, 255, 0.2);
         }
 
         .call-btn:hover {
-            background: linear-gradient(135deg, #2a9d44, #136b2c);
-            transform: scale(1.02);
-            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+            background: #f57c00;
+            transform: scale(1.05);
             text-decoration: none;
+            color: white;
         }
 
         .call-btn:active {
             transform: scale(0.98);
         }
 
-        /* make the phone number area more click-friendly */
-        .driver-table td:last-child {
-            vertical-align: middle;
+        /* Map link styling - matches drivers.html */
+        .map-link {
+            display: inline-block;
+            background: #ff9800;
+            color: white;
+            text-decoration: none;
+            padding: clamp(8px, 1.8vw, 10px) clamp(12px, 2.5vw, 18px);
+            border-radius: 25px;
+            font-size: clamp(0.75rem, 2vw, 0.85rem);
+            font-weight: bold;
+            transition: all 0.3s ease;
+            white-space: nowrap;
         }
 
-        /* adjust table responsive text */
-        @media (max-width: 620px) {
-            .driver-container {
-                gap: 20px;
-                width: 100%;
-            }
-            .driver-table table {
-                padding: 1rem 0.75rem;
-            }
-            .driver-table td {
-                padding: 10px 6px;
-                font-size: 0.9rem;
-            }
-            .call-btn {
-                padding: 6px 16px;
-                font-size: 0.85rem;
-            }
-            h2 {
-                font-size: 1.9rem;
-            }
+        .map-link:hover {
+            background: #f57c00;
+            transform: scale(1.05);
+            color: white;
+            text-decoration: none;
         }
 
-        @media (max-width: 480px) {
-            body {
-                padding: 1rem 0.75rem;
-            }
-            .driver-table td:first-child {
-                width: 42%;
-                font-size: 0.9rem;
-            }
-            .driver-table td:last-child {
-                font-size: 0.88rem;
-            }
+        /* Phone number styling - green like drivers.html */
+        .driver-table tr:nth-child(5) td:last-child {
+            color: #4caf50;
+            font-weight: 600;
         }
 
-        /* additional subtle touch: smooth appearance */
-        .driver-table {
-            animation: fadeSlideUp 0.4s ease-out;
-        }
-
+        /* Animation */
         @keyframes fadeSlideUp {
             from {
                 opacity: 0;
@@ -198,9 +246,191 @@
             }
         }
 
-        /* ensure background readability even on low contrast images */
-        .driver-table table {
-            text-rendering: optimizeLegibility;
+        /* ============================================================
+           RESPONSIVE BREAKPOINTS (from drivers.html)
+           ============================================================ */
+        @media (max-width: 480px) {
+            body {
+                padding: 1rem 0.75rem;
+            }
+            .driver-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                width: 100%;
+            }
+            .driver-table {
+                aspect-ratio: 3 / 4;
+                min-height: 450px;
+                max-width: 100%;
+            }
+            .driver-table table {
+                width: 90%;
+                padding: 15px;
+            }
+            .driver-table td {
+                font-size: 0.8rem;
+            }
+            .call-btn {
+                font-size: 0.7rem;
+                padding: 6px 12px;
+                white-space: nowrap;
+            }
+            .map-link {
+                font-size: 0.7rem;
+                padding: 6px 12px;
+                white-space: nowrap;
+            }
+            .driver-table tr:first-child {
+                font-size: 1rem;
+            }
+            .driver-table tr:first-child td {
+                font-size: 1rem;
+            }
+        }
+
+        @media (min-width: 481px) and (max-width: 768px) {
+            .driver-container {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+                gap: 20px;
+            }
+            .driver-table {
+                aspect-ratio: 2 / 3;
+                min-height: 480px;
+            }
+            .driver-table table {
+                width: 85%;
+                padding: 18px;
+            }
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .driver-container {
+                grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+                gap: 25px;
+            }
+            .driver-table {
+                aspect-ratio: 2 / 3;
+                min-height: 520px;
+            }
+            .driver-table table {
+                width: 85%;
+                padding: 20px;
+            }
+        }
+
+        @media (min-width: 1025px) and (max-width: 1440px) {
+            .driver-container {
+                grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            }
+            .driver-table {
+                aspect-ratio: 2 / 3;
+                min-height: 550px;
+            }
+        }
+
+        @media (min-width: 1441px) {
+            .driver-container {
+                grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+                max-width: 90%;
+                gap: 40px;
+            }
+            .driver-table {
+                max-width: 500px;
+                min-height: 650px;
+            }
+            .driver-table table {
+                width: min(80%, 340px);
+                padding: 25px;
+            }
+            .driver-table td {
+                font-size: 1rem;
+            }
+            .driver-table tr:first-child {
+                font-size: 1.3rem;
+            }
+            .driver-table tr:first-child td {
+                font-size: 1.3rem;
+            }
+        }
+
+        /* Touch device optimizations */
+        @media (hover: none) and (pointer: coarse) {
+            .driver-table:hover {
+                transform: none;
+            }
+            .call-btn {
+                padding: 10px 16px;
+            }
+            .map-link {
+                padding: 10px 16px;
+            }
+            .driver-table table {
+                background: rgba(0, 0, 0, 0.8);
+            }
+        }
+
+        /* Landscape orientation on mobile */
+        @media (max-height: 500px) and (orientation: landscape) {
+            .driver-container {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+            .driver-table {
+                aspect-ratio: 16 / 9;
+                min-height: 280px;
+            }
+            .driver-table table {
+                width: 80%;
+                padding: 12px;
+            }
+            .driver-table td {
+                font-size: 0.7rem;
+                margin-bottom: 6px;
+            }
+            .driver-table tr:first-child {
+                font-size: 0.85rem;
+                margin-bottom: 8px !important;
+            }
+            .driver-table tr:first-child td {
+                font-size: 0.85rem;
+            }
+        }
+
+        /* High contrast */
+        @media (prefers-contrast: high) {
+            .driver-table table {
+                background: rgba(0, 0, 0, 0.95);
+                border: 2px solid white;
+            }
+            .driver-table td:first-child {
+                color: #ffff00;
+            }
+        }
+
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            .driver-table {
+                animation: none;
+                opacity: 1;
+            }
+            .driver-table:hover {
+                transform: none;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 215, 0, 0.5);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 215, 0, 0.8);
         }
     </style>
 </head>
@@ -210,47 +440,49 @@
 
 <div class="driver-container">
     {% for driver in drivers %}
-    <!-- each card: background image set inline, content on top -->
-    <a href="{{ url_for('driver_details', driver_id=driver.id) }}" class="card-link">
     <div class="driver-table" 
          style="background-image: url('{{ url_for('static', filename=driver['image1']) }}'); 
                 background-size: cover; 
-                background-position: center 20%;">
-        <table>
-            <tr>
-                <td><strong>👤 Name</strong></td>
-                <td>{{ driver['name'] }}</td>
-            </tr>
-            <tr>
-                <td><strong>🚛 Truck</strong></td>
-                <td>{{ driver['truck_name'] }}</td>
-            </tr>
-            <tr>
-                <td><strong>📍 District</strong></td>
-                <td>{{ driver['district'] }}</td>
-            </tr>
-            <tr>
-                <td><strong>🏙️ Town</strong></td>
-                <td>{{ driver['town'] }}</td>
-            </tr>
-            <tr>
-                <td><strong>📞 Phone</strong></td>
-                <td>
-                    <a href="tel:{{ driver['phone'] }}" class="call-btn">📞 Call Now</a>
-                </td>
-            </tr>
-             <tr>
-        {% if driver.location %}
-            <td><a href="https://www.google.com/maps/search/?api=1&query={{ driver.location | urlencode }}" target="_blank" class="map-link">
-                📍 View location
-            </a>
-            </td>
-        {% endif %}
-        </tr>
-        </table>
-    </div></a>
+                background-position: center 20%;
+                animation-delay: {{ loop.index0 * 0.05 }}s;">
+        <a href="{{ url_for('driver_details', driver_id=driver.id) }}" class="card-link">
+            <table>
+                <tr>
+                    <td><strong>👤 Name</strong></td>
+                    <td>{{ driver['name'] }}</td>
+                </tr>
+                <tr>
+                    <td><strong>🚛 Truck</strong></td>
+                    <td>{{ driver['truck_name'] }}</td>
+                </tr>
+                <tr>
+                    <td><strong>📍 District</strong></td>
+                    <td>{{ driver['district'] }}</td>
+                </tr>
+                <tr>
+                    <td><strong>🏙️ Town</strong></td>
+                    <td>{{ driver['town'] }}</td>
+                </tr>
+                <tr>
+                    <td><strong>📞 Phone</strong></td>
+                    <td>
+                        <a href="tel:{{ driver['phone'] }}" class="call-btn">📞 Call Now</a>
+                    </td>
+                </tr>
+                {% if driver.location %}
+                <tr>
+                    <td><strong>📍 Location</strong></td>
+                    <td>
+                        <a href="https://www.google.com/maps/search/?api=1&query={{ driver.location | urlencode }}" target="_blank" class="map-link">
+                            View on Map
+                        </a>
+                    </td>
+                </tr>
+                {% endif %}
+            </table>
+        </a>
+    </div>
     {% endfor %}
-
 </div>
 
 </body>

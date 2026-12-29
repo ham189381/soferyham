@@ -287,7 +287,7 @@
                     
                     // Send location to server
                     try {
-                        const response = await fetch(`/update_my_location/${dealId}`, {
+                        const response = await fetch(`/update_live_location/${dealId}`, {
                             method: 'POST',
                             headers: {
                                 'Content-Type': 'application/json',

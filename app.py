@@ -9,6 +9,8 @@ import cloudinary.uploader
 import cloudinary.api
 from io import BytesIO
 import traceback
+import sqlite3
+import logging
 
 app = Flask(__name__)
 
@@ -692,32 +694,68 @@ def dealstocustomer():
     conn.close()
     return render_template("customerdealsview.html", data=data)
 
+import sqlite3
+import psycopg2
+from flask import render_template
 @app.route("/dealstoadmin")
 def dealstoadmin():
     """Admin view with live map tracking"""
     conn = get_db_connection()
     cursor = conn.cursor()
-    # Get deals with their latest tracking info
-    cursor.execute("""
-        SELECT d.*, 
-               dt.latitude as last_latitude, 
-               dt.longitude as last_longitude,
-               dt.timestamp as last_update,
-               dt.accuracy as last_accuracy
-        FROM deals d
-        LEFT JOIN (
-            SELECT DISTINCT ON (deal_id) deal_id, latitude, longitude, timestamp, accuracy
-            FROM deal_tracking
-            ORDER BY deal_id, timestamp DESC
-        ) dt ON d.id = dt.deal_id
-        ORDER BY d.created_at DESC
-    """)
-    rows = cursor.fetchall()
-    columns = [desc[0] for desc in cursor.description]
-    data = [dict(zip(columns, row)) for row in rows]
-    cursor.close()
-    conn.close()
+    
+    # Detect database type
+    db_type = 'sqlite' if isinstance(conn, sqlite3.Connection) else 'postgresql'
+    
+    try:
+        if db_type == 'sqlite':
+            # SQLite query using subquery with MAX
+            cursor.execute("""
+                SELECT d.*, 
+                       dt.latitude as last_latitude, 
+                       dt.longitude as last_longitude,
+                       dt.timestamp as last_update,
+                       dt.accuracy as last_accuracy
+                FROM deals d
+                LEFT JOIN deal_tracking dt ON d.id = dt.deal_id
+                WHERE dt.timestamp = (
+                    SELECT MAX(timestamp) 
+                    FROM deal_tracking 
+                    WHERE deal_id = d.id
+                ) OR dt.deal_id IS NULL
+                ORDER BY d.created_at DESC
+            """)
+        else:
+            # PostgreSQL query using DISTINCT ON
+            cursor.execute("""
+                SELECT DISTINCT ON (d.id) 
+                       d.*, 
+                       dt.latitude as last_latitude, 
+                       dt.longitude as last_longitude,
+                       dt.timestamp as last_update,
+                       dt.accuracy as last_accuracy
+                FROM deals d
+                LEFT JOIN deal_tracking dt ON d.id = dt.deal_id
+                ORDER BY d.id, dt.timestamp DESC NULLS LAST
+            """)
+        
+        rows = cursor.fetchall()
+        columns = [desc[0] for desc in cursor.description]
+        data = [dict(zip(columns, row)) for row in rows]
+        
+    except Exception as e:
+        print(f"Database error: {e}")
+        raise
+    finally:
+        cursor.close()
+        conn.close()
+    
     return render_template("admindealsview.html", data=data)
+
+
+
+
+
+
 
 @app.route("/dealspage")
 def dealspage():
@@ -918,8 +956,18 @@ def driver_details(driver_id):
     
     return render_template("driver_details.html", driver=driver)
 
+
+
+
+
+
+
+
+
+
+
 # -------------------------
 # Run the app
 # -------------------------
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=True)
+    app.run(host="0.0.0.0", port=int(os.environ.get("PORT",5000)))

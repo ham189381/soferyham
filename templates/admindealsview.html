@@ -612,11 +612,13 @@
                                 class="tracking-btn" id="tracking-btn-{{ row.id }}">
                             <i class="fas fa-play"></i> Start Live Tracking
                         </button>
+                        <p><a href="{{url_for('track_deal', deal_id=deal_id) }}">live truck</a></p>
                         <button onclick="stopLiveTracking({{ row.id }})" 
                                 class="tracking-btn stop" id="stop-btn-{{ row.id }}" style="display: none;">
                             <i class="fas fa-stop"></i> Stop Tracking
                         </button>
                     </div>
+
                     
                     <div id="tracking-status-{{ row.id }}" style="margin-top: 10px; font-size: 12px;">
                         <span id="location-time-{{ row.id }}"></span>
