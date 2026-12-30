@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Material Suppliers Registration</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+
+            background:
+                linear-gradient(rgba(0, 35, 20, 0.75),
+                                rgba(0, 35, 20, 0.75)),
+                url("{{ url_for('static', filename='images/icon.png') }}");
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            padding: 30px;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.25);
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .heading h1 {
+            color: #075c36;
+            font-size: 27px;
+            margin: 0 0 10px;
+        }
+
+        .heading p {
+            color: #666;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 17px;
+            margin-bottom: 13px;
+            border: 2px solid #e0e8e2;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+            background: #f9fcfa;
+            min-height: 65px;
+        }
+
+        .option:hover {
+            border-color: #078044;
+            background: #effaf3;
+        }
+
+        .option:has(input:checked) {
+            border-color: #078044;
+            background: #e7f8ed;
+        }
+
+        .option input {
+            width: 21px;
+            height: 21px;
+            accent-color: #078044;
+            flex-shrink: 0;
+        }
+
+        .option span {
+            color: #17432d;
+            font-size: 17px;
+            font-weight: bold;
+            line-height: 1.4;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            margin-top: 12px;
+            background: #087b42;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .submit-btn:hover {
+            background: #055b31;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 12px;
+                background-attachment: scroll;
+            }
+
+            .container {
+                padding: 22px 17px;
+                border-radius: 14px;
+            }
+
+            .heading h1 {
+                font-size: 23px;
+            }
+
+            .heading p {
+                font-size: 14px;
+            }
+
+            .option {
+                padding: 15px 12px;
+            }
+
+            .option span {
+                font-size: 15px;
+            }
+
+            .submit-btn {
+                padding: 15px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="heading">
+            <h1>Join Our Team</h1>
+            <p>
+                Choose how you would like to work with us.
+                Select one of the options below to continue.
+            </p>
+        </div>
+
+        <form action="/process" method="POST">
+
+            <label class="option">
+                <input type="radio"
+                       name="option"
+                       value="supplire"
+                       required>
+
+                <span>Become a Material Supplier</span>
+            </label>
+
+            <label class="option">
+                <input type="radio"
+                       name="option"
+                       value="driver">
+
+                <span>Become a Driver</span>
+            </label>
+
+            <label class="option">
+                <input type="radio"
+                       name="option"
+                       value="both">
+
+                <span>Register as Both Supplier and Driver</span>
+            </label>
+
+            <button type="submit" class="submit-btn">
+                Continue →
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>
