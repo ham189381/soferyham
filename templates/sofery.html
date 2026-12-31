@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+
+<title>Sofery Uganda | Tipper Drivers &amp; Building Material Suppliers</title>
+<meta name="description" content="Find tipper truck drivers, building material suppliers, sand, bricks and construction materials in Uganda. Connect with nearby suppliers and order materials through Sofery.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Sofery Uganda">
+<link rel="canonical" href="https://sofery.online/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sofery Uganda | Tipper Drivers &amp; Building Materials">
+<meta property="og:description" content="Find tipper drivers and building material suppliers across Uganda.">
+<meta property="og:url" content="https://sofery.online/">
+<meta property="og:site_name" content="Sofery Uganda">
+<meta property="og:image" content="https://sofery.online/static/images/icon.png">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sofery Uganda | Construction Materials and Tipper Drivers">
+<meta name="twitter:description" content="Connect with building material suppliers and tipper drivers in Uganda.">
+<meta name="twitter:image" content="https://sofery.online/static/images/icon.png">
+
+<style>
+
+<!--styles for the menue from sofery---->
+
+body h2 #name{
+font-family: Times New Roman", Times, serif;
+}
+}
+/* making sure that the margin and padding stays inside the box such that the
+ box does not break in case these parameters are increased */
+ 
+  *{
+  box-sizing:border-box;
+  }
+  
+  
+  /*styling the header*/
+  
+  
+  /*displaying the header as a flex*/
+  .header{
+    display:flex;
+	flex-wrap:nowrap;
+	background-color:;
+	width:100%;
+	height:clamp(70px, 18vw, 100px);
+	border:;
+	margin-bottom:0.4em;
+	position:relative;
+	overflow:hidden;
+  }
+ /*clear fix hack on the header*/
+ .header::after{
+   content:"";
+   clear:both;
+   display:table;
+ }
+ 
+ .header .box{
+  position:absolute;
+  border:;
+  margin-right:0.3em;
+ }
+ 
+ /*percentage width of box one in the header*/
+ .header .box.one{
+   width:clamp(90px, 30vw, 30%);
+   height:100%;
+   display:flex;
+   align-items:center;
+   justify-content:center;
+   overflow:hidden;
+ }
+ 
+  /*using object-fit on the icon image to maintain the aspect ratio even when the dimentions change*/
+  
+ .header .box.one img{
+   width:100%;
+   height:100%;
+   max-width:100%;
+   max-height:100%;
+   object-fit:contain;
+   object-position:center;
+   display:block;
+ }
+ 
+ 
+  /* the codes bellow style the sliding images */
+
+
+ /*styling the box after box one in the header this box contains the sliding images*/
+
+   #slidercontainer{
+    overflow: hidden;
+	width:100%;   /*the width of the first element is 20% NOTE: the width of the next element has to add up to 100% want them to sit on the same line by giving this element the (display:inline-block;)*/
+	height:100%;
+    position:absolute;
+	left:0%; /*this is becoz the width of box one in the header is 10%*/
+  }
+  
+  #slidercontainer figure {
+    position:relative;
+	width:500%;	/*the width is made biger than 100% such that the images dont wrap there for they are horizontally alligned and they go through the right side*/
+	height:100%;
+	margin: 0;
+	left: 0;
+	padding:0.4em;
+	animation: 20s slider alternate infinite;
+  }
+  #slidercontainer figure img{
+    width: 20%;
+	height:100%;
+	float: left;
+	object-fit:cover;
+  }
+  
+  @keyframes slider{
+    0%{
+	  left: 0;
+	}
+	20%{
+	  left: 0;
+	}
+	25%{
+	  left: -100%;
+	}
+	45%{
+	  left: -100%;
+	}
+	50%{
+	  left: -200%;
+	}
+	70%{
+	  left: -200%;
+	}
+	75%{
+	  left: -300%;
+	}
+	90%{
+	  left: -300%;
+	}
+	100%{
+	  left: -400%;
+	}
+}
+
+
+
+ 
+ 
+ /*styling the contents in box two in the header*/
+ 
+ 
+ .header .box.two{
+    height:100%;
+	background-color:hsl(89%, 79%,65%);
+    display:flex;
+	flex-wrap:nowrap;
+	justify-content:center;
+	align-items:center;
+	left:30%;   /*positioning box two absolutely 30% from the left of the header*/
+ }
+ 
+ /*clea fix hack in box two*/
+ .header .box.two::after{
+   content:"";
+   clear:both;
+   display:table;
+ }
+ 
+ /*giving animation to the  div(contact) in box two of the header*/
+ 
+   .header .box.two .contact{
+      animation:ham 5s  1s linear  infinite;
+      z-index: 1;
+  }
+  
+  @keyframes ham{         /*these are the keyframes for the animation ham  (shear ZX)*/
+    from{
+	  transform:matrix3d(1,0,1,0,
+	                     0,1,0,0,
+						 0,0,1,0,
+						 0,0,0,1);
+	}
+	to{
+	   transform:matrix3d(1,0,0,0,
+	                      0,1,0,0,
+						  0,0,1,0,
+						  0,0,0,1);
+	}
+  }
+  
+  
+ .header .box.two .contact #phones{
+   font-family: "Times New Roman", Times, serif;
+   font-size:1.7em;
+ }
+ 
+ 
+ 
+ /*styling the contents in box three in the header*/
+ 
+  .header .box.three{
+   width:35%;
+   height:100%;
+   right:0; /*positioning box three absolutely 0px from the right of the header*/
+   top:px;  /*hidding the .box.three that contains the dropping images*/
+ }
+ 
+ 
+ 
+ /*styling the contents in box three of the header*/
+ 
+ .header .box.three .slide{   /*this absolutely positions the .slides which contain the images */
+     position:absolute;
+	 width:100%;
+	 height:100%;
+	 top:0;
+ }
+ 
+ 
+ 
+ .header .box.three .slide .moveit{
+   width:100%;
+   height:100%;
+   border:none;
+   padding:0.3em;
+   
+ }
+ 
+ .header .box.three .slide .moveit img{
+   object-fit:scale-down;
+ }
+ 
+ 
+ .header .box.three .slide .moveit .thiso{
+   width:100%;
+   height:100%;
+ }
+ 
+ 
+  .header .box.three .slide .moveit .thiso img{
+    width:100%;
+	height:100%;
+	object-fit:;
+  }
+ 
+ 
+ /*now giving different animations to the different .slides in order to translate them*/
+ 
+ .header .box.three .slide.four{
+   animation:dropfour 25s ease-in alternate-reverse infinite;
+   animation-fill-mode:;
+   display:;
+ }
+ @keyframes dropfour{
+   from{
+    transform:translatex(0px);
+    }
+   to{
+      transform:translatex(400%); 
+    }
+ }
+ 
+ .header .box.three .slide.one{
+   animation:dropon 4s  ease-out infinite;
+   animation-fill-mode:;   /*tha animation stays at its last key frame*/
+ }
+ @keyframes dropone{
+   from{
+     top:-100px;
+   }
+   to{
+     top:100px;
+   }
+ }
+ 
+ 
+ .header .box.three .slide.two{
+   animation:droptwo 20s 20s ease-in alternate-reverse infinite;
+   animation-fill-mode:bo;
+   
+ }
+ @keyframes droptwo{
+   from{
+     transform:translatex(0px);
+   }
+   to{
+     transform:translatex(400px);
+   }
+ }
+ 
+ .header .box.three .slide.three{
+   animation:dropthree 27s 20s ease-in alternate-reverse infinite; 
+   animation-fill-mode:;
+ }
+ @keyframes dropthree{
+   from{
+     transform:translatex(0px);
+   }
+   to{
+     transform:translatex(600%);
+   }
+ }
+ 
+ 
+  
+ .header .box.three .slide img{  /*making the images in the .slides to have the same width and height as the .slide container*/
+    width:100%;
+	height:100%;
+	object-fit:;
+ }
+  
+  
+  
+ 
+ /*styling the menu*/
+ 
+#myInput {
+  background-image: url('/css/searchicon.png');
+  background-position: 10px 12px;
+  background-repeat: no-repeat;
+  width: 100%;
+  font-size: 16px;
+  padding: 12px 20px 12px 40px;
+  border: 1px solid #ddd;
+  margin-bottom: 12px;
+}
+
+#myUL {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+#myUL li a {
+  border: 1px solid #ddd;
+  margin-top: -1px; /* Prevent double borders */
+  background-color: #f6f6f6;
+  padding: 12px;
+  text-decoration: none;
+  font-size: 18px;
+  color: black;
+  display: block
+}
+
+#myUL li a:hover:not(.header) {
+  background-color: #eee;
+}
+
+/*end of styling the menu*/
+
+
+
+
+
+/*styling the menu2*/
+
+
+
+
+.menu-container {
+            width: 100%;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            margin-bottom:0;
+		
+        }
+
+        .menu-bar {
+            display: flex;
+            width: 100%;
+        }
+
+        .menu-bar a{
+          text-decoration: none;
+        }
+
+        .menu-item {
+            flex: 1;
+            text-align: center;
+            padding: 0.1em 10px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border-right: 1px solid #f0f0f0;
+        }
+
+        .menu-item:last-child {
+            border-right: none;
+        }
+
+        .menu-item:hover {
+            background-color: #f8f9fa;
+            transform: translateY(-2px);
+        }
+
+        .menu-item.active {
+            background-color: #4a6ee0;
+            color: white;
+        }
+
+        .menu-item h2 {
+            font-size: 1.5rem;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .menu-item p {
+            font-size: 0.9rem;
+            color: #666;
+            opacity: 0.8;
+        }
+
+        .menu-item.active p {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+
+ /* New style for the map link */
+        .map-link { 
+            display: inline-block; 
+            margin-left: 15px; 
+            padding: 4px 10px; 
+            background: #4CAF50; 
+            color: white; 
+            text-decoration: none; 
+            border-radius: 4px; 
+            font-size: 0.9em;
+        }
+        .map-link:hover { background: #45a049; }
+
+
+
+
+     /* Responsive Design for the menue */
+	 
+	 
+        @media (max-width: 768px) {
+            .menu-bar {
+                flex-direction: column;
+            }
+            
+            .menu-item {
+                border-right: none;
+                border-bottom: 1px solid #f0f0f0;
+            }
+            
+            .menu-item:last-child {
+                border-bottom: none;
+            }
+            
+            .menu-item h2 {
+                font-size: 1.3rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .menu-item h2 {
+                font-size: 1.1rem;
+            }
+            
+            .menu-item p {
+                font-size: 0.8rem;
+            }
+            
+            h1 {
+                font-size: 1.7rem;
+            }
+        }
+
+
+      #myUL{
+        display: flex;
+      }
+
+
+
+
+
+
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            background: linear-gradient(135deg, #FFFFFF, #efebeb );
+            min-height: 100vh;
+            padding: clamp(10px, 3vw, 30px);
+        }
+
+        /* Page Header Styles - More Transparent */
+        .page-header {
+            text-align: center;
+            color: white;
+            margin-bottom: clamp(20px, 5vh, 50px);
+            padding: clamp(15px, 3vw, 30px);
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: clamp(10px, 2vw, 20px);
+            backdrop-filter: blur(5px);
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .page-header:hover {
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        .page-header h1 {
+            font-size: clamp(1.5rem, 5vw, 3rem);
+            margin-bottom: clamp(5px, 2vh, 15px);
+        }
+
+        .page-header h1 a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .page-header h1 a:hover {
+            color: #ffd700;
+            text-decoration: underline;
+        }
+
+        .page-header p {
+            font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+            opacity: 0.95;
+        }
+
+        /* Drivers Grid - Fully Responsive */
+        .drivers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 350px), 1fr));
+            gap: clamp(15px, 3vw, 30px);
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: clamp(10px, 2vw, 20px);
+        }
+
+        /* Driver Card - Increased Height */
+        .driver-card {
+            position: relative;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            border-radius: clamp(12px, 2vw, 20px);
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            aspect-ratio: 2 / 3;
+            width: 100%;
+            max-width: 450px;
+            margin: 0 auto;
+            min-height: 500px;
+        }
+
+        .driver-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Card Link */
+        .card-link {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            text-decoration: none;
+        }
+
+        /* Transparent Info Container - No Scrolling, All Info Visible */
+        .driver-info {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: min(85%, 300px);
+            background: rgba(0, 0, 0, 0);
+            backdrop-filter: blur(0px);
+            border-radius: clamp(10px, 2vw, 15px);
+            padding: clamp(15px, 3vw, 22px);
+            color: white;
+            z-index: 2;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            overflow: visible;
+        }
+
+        .driver-card:hover .driver-info {
+            background: rgba(0, 0, 0, 0.82);
+            backdrop-filter: blur(10px);
+            width: min(88%, 310px);
+        }
+
+        /* Info Items - Optimized Spacing */
+        .driver-info > div {
+            margin-bottom: clamp(10px, 2vh, 14px);
+            font-size: clamp(0.8rem, 2.2vw, 0.95rem);
+            line-height: 1.3;
+            word-wrap: break-word;
+        }
+
+        .driver-info span {
+            font-weight: bold;
+            color: #ffd700;
+            display: inline-block;
+            min-width: clamp(65px, 15vw, 75px);
+            font-size: clamp(0.75rem, 2vw, 0.9rem);
+            letter-spacing: 0.5px;
+        }
+
+        /* Name Section - More Prominent */
+        .name {
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            margin-bottom: clamp(12px, 2.5vh, 16px) !important;
+            padding-bottom: clamp(8px, 2vh, 12px);
+            border-bottom: 2px solid #ffd700;
+            text-align: center;
+        }
+
+        .name span {
+            font-size: clamp(0.8rem, 2.2vw, 0.95rem);
+        }
+
+        /* District and Town Styling */
+        .district, .town {
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+        }
+
+        /* Location Link - Improved */
+        .location {
+            text-align: center;
+            margin: clamp(8px, 2vh, 12px) 0;
+        }
+
+        .map-link {
+            display: inline-block;
+            background: #ff9800;
+            color: white;
+            text-decoration: none;
+            padding: clamp(8px, 1.8vw, 10px) clamp(12px, 2.5vw, 18px);
+            border-radius: 25px;
+            font-size: clamp(0.75rem, 2vw, 0.85rem);
+            font-weight: bold;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .map-link:hover {
+            background: #f57c00;
+            transform: scale(1.05);
+        }
+
+        /* Phone Number - Highlighted */
+        .phone {
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+        }
+
+        .phone span {
+            color: #4caf50;
+        }
+
+        /* Truck Info */
+        .truck {
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 0 !important;
+        }
+
+        /* No Drivers Message */
+        .no-drivers {
+            text-align: center;
+            padding: clamp(30px, 10vh, 60px) clamp(15px, 5vw, 20px);
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: clamp(10px, 2vw, 15px);
+            color: #333;
+            font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+            grid-column: 1 / -1;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .driver-card {
+            animation: fadeInUp 0.5s ease-out forwards;
+            opacity: 0;
+        }
+
+        /* ========== RESPONSIVE BREAKPOINTS ========== */
+        
+        /* Small phones (portrait) */
+        @media (max-width: 480px) {
+            .drivers-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .driver-card {
+                aspect-ratio: 3 / 4;
+                min-height: 450px;
+                max-width: 100%;
+            }
+            
+            .driver-info {
+                width: 90%;
+                padding: 15px;
+            }
+            
+            .driver-info > div {
+                font-size: 0.8rem;
+                margin-bottom: 10px;
+            }
+            
+            .map-link {
+                font-size: 0.7rem;
+                padding: 6px 12px;
+                white-space: nowrap;
+            }
+            
+            .name {
+                font-size: 1rem;
+            }
+        }
+        
+        /* Medium phones (landscape) */
+        @media (min-width: 481px) and (max-width: 768px) {
+            .drivers-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+                gap: 20px;
+            }
+            
+            .driver-card {
+                aspect-ratio: 2 / 3;
+                min-height: 480px;
+            }
+            
+            .driver-info {
+                width: 85%;
+                padding: 18px;
+            }
+        }
+        
+        /* Tablets */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .drivers-grid {
+                grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+                gap: 25px;
+            }
+            
+            .driver-card {
+                aspect-ratio: 2 / 3;
+                min-height: 520px;
+            }
+            
+            .driver-info {
+                width: 85%;
+                padding: 20px;
+            }
+        }
+        
+        /* Laptops */
+        @media (min-width: 1025px) and (max-width: 1440px) {
+            .drivers-grid {
+                grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            }
+            
+            .driver-card {
+                aspect-ratio: 2 / 3;
+                min-height: 550px;
+            }
+        }
+        
+        /* Large screens and 4K */
+        @media (min-width: 1441px) {
+            .drivers-grid {
+                grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+                max-width: 90%;
+                gap: 40px;
+            }
+            
+            .driver-card {
+                max-width: 500px;
+                min-height: 650px;
+            }
+            
+            .driver-info {
+                width: min(80%, 340px);
+                padding: 25px;
+            }
+            
+            .driver-info > div {
+                font-size: 1rem;
+                margin-bottom: 15px;
+            }
+            
+            .name {
+                font-size: 1.3rem;
+            }
+        }
+        
+        /* Touch device optimizations */
+        @media (hover: none) and (pointer: coarse) {
+            .driver-card:hover {
+                transform: none;
+            }
+            
+            .map-link {
+                padding: 10px 16px;
+            }
+            
+            .driver-info {
+                background: rgba(0, 0, 0, 0.8);
+            }
+        }
+        
+        /* Landscape orientation on mobile */
+        @media (max-height: 500px) and (orientation: landscape) {
+            .drivers-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+            
+            .driver-card {
+                aspect-ratio: 16 / 9;
+                min-height: 280px;
+            }
+            
+            .driver-info {
+                width: 80%;
+                padding: 12px;
+            }
+            
+            .driver-info > div {
+                margin-bottom: 6px;
+                font-size: 0.7rem;
+            }
+            
+            .name {
+                font-size: 0.85rem;
+                margin-bottom: 8px !important;
+            }
+        }
+        
+        /* High contrast and accessibility */
+        @media (prefers-contrast: high) {
+            .driver-info {
+                background: rgba(0, 0, 0, 0.95);
+                border: 2px solid white;
+            }
+            
+            .driver-info span {
+                color: #ffff00;
+            }
+        }
+        
+        /* Reduced motion preference */
+        @media (prefers-reduced-motion: reduce) {
+            .driver-card {
+                animation: none;
+                opacity: 1;
+            }
+            
+            .driver-card:hover {
+                transform: none;
+            }
+        }
+        
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 215, 0, 0.5);
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 215, 0, 0.8);
+        }
+    </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Sofery Uganda",
+  "url": "https://sofery.online/",
+  "logo": "https://sofery.online/static/images/icon.png",
+  "description": "An online platform connecting customers with tipper drivers and building material suppliers in Uganda."
+}
+</script>
+</head>
+<body>
+
+
+    <h2><span id="name"></span></h2>
+
+  <div class="header">
+
+     <div class="box one">
+        <img id="cover" src="{{url_for('static',filename='images/icon.png')}}" alt="icon">
+     </div>
+	 
+	 
+	 
+	
+    
+	 
+	 
+	 
+   
+     <div class="box two">
+
+
+         <div id="slidercontainer">   <!---this div contains the scrolling images----->
+                 <figure>
+	               <img >
+	               <img src="{{url_for('static',filename='images/soilbricks.jpg')}}" alt="soilbricks"> 
+	               <img src="{{url_for('static',filename='images/designer.jpg')}}" alt="designer pavers">
+	               <img src="{{url_for('static',filename='images/yellowsand.jpeg')}}" alt="yellow lake sand">
+	               <img src="{{url_for('static',filename='images/claybricks.jpg')}}" alt="clay bricks">
+	             </figure>
+     </div> 
+         
+	    <div class="contact">
+	      <p id="phones"><span id="orderid" style="color:rgb(0,0,225)">Talk to us</span>&nbsp;0751737624</p>
+        </div>
+	 </div>
+	 
+	 
+	 
+	   
+	   <div class="box three">
+	   
+	      <div class="slide one">
+		  
+		    <div class="moveit">
+	         <img src="{{ url_for('static',filename='images/one.jpg') }}" alt="kidukundu plaster sand">
+			</div>
+			
+	      </div>
+	
+	      <div class="slide two">
+		  
+		    <div class="moveit">
+	         <img src="{{ url_for('static',filename='images/two.jpg') }}" alt="">
+			</div>
+			
+	      </div>
+	
+	      <div class="slide three">
+		  
+		    <div class="moveit">
+	         <img src="{{ url_for('static',filename='images/three.jpg') }}" alt="">
+			</div>
+			
+	      </div>
+	
+	      <div class="slide four">
+		  
+		    <div class="moveit">
+	         <div class="thiso"><img src="{{ url_for('static',filename='images/four.jpg') }}" alt=""></div>
+			</div>
+			
+	      </div>
+		  
+	   </div>
+	   
+  </div>
+
+
+
+
+  
+  <!--menue 2---->
+
+
+
+
+   <div class="menu-container">
+            <div class="menu-bar">
+
+                <a href="{{url_for('searchdriverbydt')}}">
+                <div class="menu-item active">
+                    <h2>NEAR BY SUPPLIRE</h2>
+                    <p>find a supplire near you</p>
+                </div>
+                </a>
+
+                <a href="{{url_for('order_form')}}">
+                <div class="menu-item">
+                    <h2>Buy materials</h2>
+                    <p>use your phone to buy materials</p>
+                </div>
+              </a>
+
+
+               <a href="{{url_for('dealspage')}}">
+                <div class="menu-item">
+                    <h2>CINOTRUCK DEALS ON WHEELS</h2>
+                    <p>find hot deals hear</p>
+                </div>
+              </a>
+
+
+
+               <a href="{{url_for('prospect')}}">
+                <div class="menu-item">
+                    <h2>Become a Supplire</h2>
+                    <p>become a supplire in your area</p>
+                </div>
+              </a>
+
+
+            </div>
+        </div>
+  
+
+
+
+
+
+
+<div class="page-header">
+    <h1>Find Tipper Drivers and Building Material Suppliers in Uganda</h1>
+    <p>
+        Connect with nearby tipper truck drivers, sand suppliers,
+        brick suppliers and construction material dealers.
+        Find the right quality, quantity and price.
+    </p>
+    <a href="{{url_for('searchdriverbydt')}}">
+        Search for Tipper Drivers
+    </a>
+</div>
+
+<div class="drivers-grid">
+    {% for driver in drivers %}
+    <div class="driver-card" style="background-image: url('{{ driver.image1 if driver.image1 else url_for('static', filename='images/default_driver.jpg') }}'); animation-delay: {{ loop.index0 * 0.05 }}s;">
+        <a href="{{ url_for('driver_details', driver_id=driver.id) }}" class="card-link"></a>
+        <div class="driver-info">
+            <div class="name">
+                <span>NAME</span>: {{ driver.name | upper }}
+            </div>
+            <div class="district">
+                <span>DISTRICT</span>: {{ driver.district }}
+            </div>
+            <div class="town">
+                <span>TOWN</span>: {{ driver.town }}
+            </div>
+            <div class="location">
+                {% if driver.location %}
+                <a href="https://www.google.com/maps/search/?api=1&query={{ driver.location | urlencode }}" target="_blank" class="map-link">
+                    📍 View location 
+                </a>
+                {% else %}
+                <span style="color: #ff9800;">📍</span> <span style="color: #ccc;">Location not specified</span>
+                {% endif %}
+            </div>
+            {% if driver.location_text %}
+            <div class="town">
+                <span>LOCATION</span>: {{ driver.location_text }}
+            </div>
+            {% endif %}
+            <div class="phone">
+                <span>📞 PHONE</span>: {{ driver.phone }}
+            </div>
+            <div class="truck">
+                <span>🚛 TRUCK</span>: {{ driver.truck_name if driver.truck_name else 'Not specified' }}
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="no-drivers">
+        ⚠️ No drivers found in the database. Please add driver records.
+    </div>
+    {% endfor %}
+</div>
+
+</body>
+</html>
