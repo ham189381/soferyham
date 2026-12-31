@@ -959,6 +959,24 @@ def driver_details(driver_id):
 
 
 
+#=== SEO CREATING THESE TWO ROUTES THAT ACCESS THE TWO FILE 
+#(robots.txt  and  sitemap.xml) WHICH ARE CREATED IN THE PROJECTS
+#ROOT DIRECTORY======
+
+# Assuming the files are placed in the project root directory
+
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+@app.route('/robots.txt')
+def serve_robots():
+    return send_from_directory(BASE_DIR, 'robots.txt', mimetype='text/plain')
+
+@app.route('/sitemap.xml')
+def serve_sitemap():
+    return send_from_directory(BASE_DIR, 'sitemap.xml', mimetype='application/xml')
+
+
 
 
 
