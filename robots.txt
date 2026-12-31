@@ -1,3 +1,12 @@
 User-agent: *
 Allow: /
+
+Disallow: /dealstoadmin
+Disallow: /view_orders
+Disallow: /edit_order/
+Disallow: /update_order/
+Disallow: /delete_order/
+Disallow: /api/
+Disallow: /whatsapp
+
 Sitemap: https://sofery.online/sitemap.xml
