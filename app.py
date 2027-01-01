@@ -611,24 +611,6 @@ def alldrivers():
 
 
 
-# -------------------------
-# ADMIN: Manage Drivers (Edit / Delete)
-# -------------------------
-
-@app.route("/admin/drivers")
-def admin_drivers():
-    """Admin list of all drivers with edit/delete buttons."""
-    conn = get_db_connection()
-    cursor = conn.cursor()
-    cursor.execute("SELECT * FROM drivers ORDER BY created_at DESC")
-    rows = cursor.fetchall()
-    columns = [desc[0] for desc in cursor.description]
-    drivers = [dict(zip(columns, row)) for row in rows]
-    cursor.close()
-    conn.close()
-    return render_template("admin_drivers.html", drivers=drivers)
-
-
 
 
 
