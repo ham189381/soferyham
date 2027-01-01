@@ -608,6 +608,131 @@ def alldrivers():
     conn.close()
     return render_template("alldriversview.html", data=data)
 
+
+
+
+
+# -------------------------
+# ADMIN: Manage Drivers (Edit / Delete)
+# -------------------------
+
+
+
+
+
+
+@app.route("/admin/drivers")
+def admin_drivers():
+    """Admin list of all drivers with edit/delete buttons."""
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    cursor.execute("SELECT * FROM drivers ORDER BY created_at DESC")
+    rows = cursor.fetchall()
+    columns = [desc[0] for desc in cursor.description]
+    drivers = [dict(zip(columns, row)) for row in rows]
+    cursor.close()
+    conn.close()
+    return render_template("admin_drivers.html", drivers=drivers)
+
+
+@app.route("/admin/driver/edit/<int:driver_id>", methods=["GET", "POST"])
+def admin_edit_driver(driver_id):
+    """Admin: edit a driver's details (and optionally replace images)."""
+    conn = get_db_connection()
+    cursor = conn.cursor()
+
+    if request.method == "POST":
+        try:
+            name = request.form["name"]
+            district = request.form["district"]
+            town = request.form["town"]
+            phone = request.form["phone"]
+            truck_name = request.form["truck_name"]
+            location = request.form["location"]
+
+            # Fetch existing image URLs so we keep them if no new file is uploaded
+            cursor.execute(
+                "SELECT image1, image2, image3 FROM drivers WHERE id = %s",
+                (driver_id,)
+            )
+            old = cursor.fetchone()
+            if not old:
+                cursor.close()
+                conn.close()
+                return "Driver not found", 404
+            old_image1, old_image2, old_image3 = old
+
+            image1 = request.files.get("image1")
+            image2 = request.files.get("image2")
+            image3 = request.files.get("image3")
+
+            url1 = old_image1
+            if image1 and image1.filename:
+                url1 = save_image(image1, f"driver_{name}_1")
+
+            url2 = old_image2
+            if image2 and image2.filename:
+                url2 = save_image(image2, f"driver_{name}_2")
+
+            url3 = old_image3
+            if image3 and image3.filename:
+                url3 = save_image(image3, f"driver_{name}_3")
+
+            cursor.execute("""
+                UPDATE drivers
+                SET name=%s, district=%s, town=%s, phone=%s,
+                    truck_name=%s, location=%s,
+                    image1=%s, image2=%s, image3=%s
+                WHERE id=%s
+            """, (name, district, town, phone, truck_name, location,
+                  url1, url2, url3, driver_id))
+            conn.commit()
+            cursor.close()
+            conn.close()
+            return redirect(url_for("admin_drivers"))
+
+        except Exception as e:
+            print(f"ERROR editing driver: {e}")
+            print(traceback.format_exc())
+            conn.rollback()
+            cursor.close()
+            conn.close()
+            return f"Error: {e}", 500
+
+    # GET: load the driver and show the edit form
+    cursor.execute("SELECT * FROM drivers WHERE id = %s", (driver_id,))
+    row = cursor.fetchone()
+    if not row:
+        cursor.close()
+        conn.close()
+        return "Driver not found", 404
+    columns = [desc[0] for desc in cursor.description]
+    driver = dict(zip(columns, row))
+    cursor.close()
+    conn.close()
+    return render_template("admin_edit_driver.html", driver=driver)
+
+
+@app.route("/admin/driver/delete/<int:driver_id>", methods=["POST"])
+def admin_delete_driver(driver_id):
+    """Admin: delete a driver (POST only for safety)."""
+    try:
+        conn = get_db_connection()
+        cursor = conn.cursor()
+        cursor.execute("DELETE FROM drivers WHERE id = %s", (driver_id,))
+        conn.commit()
+        cursor.close()
+        conn.close()
+        return redirect(url_for("admin_drivers"))
+    except Exception as e:
+        print(f"ERROR deleting driver: {e}")
+        print(traceback.format_exc())
+        return f"Error: {e}", 500
+
+
+
+
+
 # -------------------------
 # Deals Section (UPDATED for Cloudinary with Live Location)
 # -------------------------
