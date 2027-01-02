@@ -2,42 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-
-	<!----------------SEO TAGS-------------------------------->
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
-<title>Sofery Uganda | Tipper Drivers &amp; Building Material Suppliers</title>
 
-<meta name="description" content="Find tipper truck drivers, building material suppliers, sand, bricks and construction materials in Uganda. Connect with nearby suppliers and order materials through Sofery.">
-
-<meta name="robots" content="index, follow">
-
-<meta name="author" content="Sofery Uganda">
-
-<link rel="canonical" href="https://www.sofery.online/">
-
-<meta property="og:type" content="website">
-<meta property="og:title" content="Sofery Uganda | Tipper Drivers &amp; Building Materials">
-<meta property="og:description" content="Find tipper drivers and building material suppliers across Uganda.">
-<meta property="og:url" content="https://www.sofery.online/">
-<meta property="og:site_name" content="Sofery Uganda">
-<meta property="og:image" content="https://www.sofery.online/static/images/icon.png">
-
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Sofery Uganda | Construction Materials and Tipper Drivers">
-<meta name="twitter:description" content="Connect with building material suppliers and tipper drivers in Uganda.">
-<meta name="twitter:image" content="https://www.sofery.online/static/images/icon.png">
-
-
-	<!-------------GOOGLE SEARCH RESULTS ICON ENABLER------------->
-
-
-<!-- Sofery Google Favicon -->
-	
-<link rel="icon" type="image/png"
-      href="{{ url_for('static', filename='images/soferygoogleicon.png') }}">
-
+<title>Drivers Gallery</title>
 <style>
 
 <!--styles for the menue from sofery---->
@@ -67,7 +35,7 @@ font-family: Times New Roman", Times, serif;
 	border:;
 	margin-bottom:0.4em;
 	position:relative;
-	overflow:hidden;
+	overflow:visible;
   }
  /*clear fix hack on the header*/
  .header::after{
@@ -189,36 +157,90 @@ font-family: Times New Roman", Times, serif;
  }
  
  /*giving animation to the  div(contact) in box two of the header*/
-/*NOTE am also giving it visibility: hidden; such that it still occupies the space but it is not shown*/
  
-   .header .box.two .contact{
-      animation:ham 5s  1s linear  infinite;
-	  visibility: hidden;
-      z-index: 1;
-  }
-  
-  @keyframes ham{         /*these are the keyframes for the animation ham  (shear ZX)*/
-    from{
-	  transform:matrix3d(1,0,1,0,
-	                     0,1,0,0,
-						 0,0,1,0,
-						 0,0,0,1);
-	}
-	to{
-	   transform:matrix3d(1,0,0,0,
-	                      0,1,0,0,
-						  0,0,1,0,
-						  0,0,0,1);
-	}
-  }
-  
-  
- .header .box.two .contact #phones{
-   font-family: "Times New Roman", Times, serif;
-   font-size:1.7em;
- }
- 
- 
+ /* 3D animation escaping the header and travelling down the page */
+
+.header .box.two .contact {
+    position: fixed;
+    left: 50%;
+    top: 0;
+    z-index: 99999;
+    width: max-content;
+    white-space: nowrap;
+    pointer-events: none;
+
+    animation: escapePhone 8s ease-in-out infinite;
+
+    transform-style: preserve-3d;
+}
+
+.header .box.two .contact #phones {
+    font-family: "Times New Roman", Times, serif;
+    font-size: clamp(1rem, 2vw, 1.8rem);
+    font-weight: bold;
+    color: white;
+
+    background: linear-gradient(
+        135deg,
+        #064d25,
+        #20a34a,
+        #063d20
+    );
+
+    padding: 12px 20px;
+    border: 2px solid white;
+    border-radius: 15px;
+
+    box-shadow:
+        0 8px 15px rgba(0,0,0,0.4),
+        0 20px 30px rgba(0,0,0,0.3),
+        inset 0 2px 5px rgba(255,255,255,0.4);
+
+    text-shadow: 2px 2px 4px black;
+}
+
+@keyframes escapePhone {
+
+    0% {
+        opacity: 0;
+        top: 0;
+        transform: translate3d(-50%, -100px, -400px)
+                   rotateX(70deg) scale(0.2);
+    }
+
+    15% {
+        opacity: 1;
+        top: 10vh;
+        transform: translate3d(-50%, 0, 0)
+                   rotateX(30deg) scale(0.7);
+    }
+
+    35% {
+        top: 30vh;
+        transform: translate3d(-50%, 0, 100px)
+                   rotateX(10deg) scale(1);
+    }
+
+    60% {
+        top: 55vh;
+        transform: translate3d(-50%, 0, 200px)
+                   rotateX(0deg) scale(1.3);
+    }
+
+    85% {
+        top: 80vh;
+        opacity: 1;
+        transform: translate3d(-50%, 0, 300px)
+                   rotateX(-10deg) scale(1.5);
+    }
+
+    100% {
+        top: 100vh;
+        opacity: 0;
+        transform: translate3d(-50%, 0, 400px)
+                   rotateX(-20deg) scale(1.8);
+    }
+}
  
  /*styling the contents in box three in the header*/
  
@@ -932,17 +954,131 @@ font-family: Times New Roman", Times, serif;
         ::-webkit-scrollbar-thumb:hover {
             background: rgba(255, 215, 0, 0.8);
         }
-    </style>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Sofery Uganda",
-  "url": "https://sofery.online/",
-  "logo": "https://sofery.online/static/images/icon.png",
-  "description": "An online platform connecting customers with tipper drivers and building material suppliers in Uganda."
+
+
+
+
+
+  /* Make the body the positioning reference */
+body {
+    position: relative;
 }
-</script>
+
+/* 3D contact animation over the entire body */
+.contact {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    z-index: 99999;
+    width: max-content;
+    white-space: nowrap;
+    pointer-events: none;
+
+    transform-style: preserve-3d;
+    animation: escapePhone 8s ease-in-out infinite;
+}
+
+.contact #phones {
+    font-family: "Times New Roman", Times, serif;
+    font-size: clamp(1rem, 2vw, 1.8rem);
+    font-weight: bold;
+    color: white;
+
+    background: linear-gradient(135deg, #064d25, #20a34a, #063d20);
+
+    padding: 12px 20px;
+    border: 2px solid white;
+    border-radius: 15px;
+
+    box-shadow: 0 10px 20px rgba(0,0,0,0.4),
+                0 25px 40px rgba(0,0,0,0.3);
+
+    text-shadow: 2px 2px 4px black;
+}
+
+@keyframes escapePhone {
+
+    0% {
+        opacity: 0;
+        top: 0;
+        transform: translate3d(-50%, -100px, -400px)
+                   rotateX(70deg) scale(0.2);
+    }
+
+    15% {
+        opacity: 1;
+        top: 10vh;
+        transform: translate3d(-50%, 0, 0)
+                   rotateX(30deg) scale(0.7);
+    }
+
+    40% {
+        top: 30vh;
+        transform: translate3d(-50%, 0, 100px)
+                   rotateX(10deg) scale(1);
+    }
+
+    65% {
+        top: 55vh;
+        transform: translate3d(-50%, 0, 200px)
+                   rotateX(0deg) scale(1.3);
+    }
+
+    85% {
+        top: 80vh;
+        opacity: 1;
+        transform: translate3d(-50%, 0, 300px)
+                   rotateX(-10deg) scale(1.5);
+    }
+
+    100% {
+        top: 100vh;
+        opacity: 0;
+        transform: translate3d(-50%, 0, 400px)
+                   rotateX(-20deg) scale(1.8);
+    }
+}
+
+
+
+    
+
+        /* ===== CARD-WIDE CLICK + CONSISTENT TRANSPARENCY FIX ===== */
+
+        /* Let clicks on the card information pass through to the full-card link. */
+        .driver-info {
+            pointer-events: none;
+            background: rgba(0, 0, 0, 0) !important;
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+        }
+
+        /* Keep the Google Maps location link independently clickable. */
+        .driver-info .map-link {
+            pointer-events: auto;
+            position: relative;
+            z-index: 4;
+        }
+
+        /* Remove the darker touch-device background from the original rule. */
+        @media (hover: none) and (pointer: coarse) {
+            .driver-info {
+                background: rgba(0, 0, 0, 0) !important;
+                backdrop-filter: none !important;
+                -webkit-backdrop-filter: none !important;
+            }
+        }
+
+        /* Keep the same transparent appearance on narrow screens too. */
+        @media (max-width: 768px) {
+            .driver-info {
+                background: rgba(0, 0, 0, 0) !important;
+                backdrop-filter: none !important;
+                -webkit-backdrop-filter: none !important;
+            }
+        }
+
+    </style>
 </head>
 <body>
 
@@ -975,17 +1111,13 @@ font-family: Times New Roman", Times, serif;
 	               <img src="{{url_for('static',filename='images/claybricks.jpg')}}" alt="clay bricks">
 	             </figure>
      </div> 
-
-
-		 <!---animated div containing the phone number------->
-		 
-	    <div class="contact">
-	      <p id="phones"><span id="orderid" style="color:rgb(0,0,225)"></span>Talk to us</span>&nbsp;0751737624</p>
-        </div>
-		 
+         
+	   
 	 </div>
 	 
-	 
+	  <div class="contact">
+	      <p id="phones"><span id="orderid" style="color:rgb(0,0,225)">Talk to us</span>&nbsp;0751737624</p>
+        </div>
 	 
 	   
 	   <div class="box three">
@@ -1080,15 +1212,8 @@ font-family: Times New Roman", Times, serif;
 
 
 <div class="page-header">
-    <h1>Find Tipper Drivers and Building Material Suppliers in Uganda</h1>
-    <p>
-        Connect with nearby tipper truck drivers, sand suppliers,
-        brick suppliers and construction material dealers.
-        Find the right quality, quantity and price.
-    </p>
-    <a href="{{url_for('searchdriverbydt')}}">
-        Search for Tipper Drivers
-    </a>
+    <h1>🚛<a href="{{url_for('searchdriverbydt')}}">Search Drivers</a></h1>
+    <p>Right Quality, Right Quantity, Right Price</p>
 </div>
 
 <div class="drivers-grid">
