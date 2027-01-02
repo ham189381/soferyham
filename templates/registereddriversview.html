@@ -1,62 +1,66 @@
+```html
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Edit Driver</title>
-    <style>
-        body { font-family: Arial, sans-serif; margin: 20px; max-width: 700px; }
-        label { display: block; margin-top: 12px; font-weight: bold; }
-        input[type="text"], input[type="file"] { width: 100%; padding: 8px; margin-top: 4px; }
-        button { margin-top: 18px; padding: 10px 20px; background: #075b2b;
-                 color: #fff; border: none; border-radius: 4px; cursor: pointer; }
-        .current-img { width: 80px; height: 80px; object-fit: cover;
-                       border-radius: 6px; margin-top: 6px; }
-    </style>
+    <title>Deals Table</title>
 </head>
 <body>
-    <h1>Edit Driver: {{ driver.name }}</h1>
-    <p><a href="{{ url_for('admin_drivers') }}">← Back to drivers</a></p>
 
-    <form method="POST"
-          action="{{ url_for('admin_edit_driver', driver_id=driver.id) }}"
-          enctype="multipart/form-data">
+<h2>All Deals (with image file names)</h2>
 
-        <label>Name</label>
-        <input type="text" name="name" value="{{ driver.name }}" required>
+<table border="1" cellpadding="10">
+<tr>
+    <th>name</th>
+    <th>district</th>
+    <th>division</th>
+    <th>town</th>
+    <th>phone</th>
+    <th>truck_name</th>
+    <th>filename1</th>
+    <th>filename2</th>
+    <th>filename3</th>
+    <th>Edit</th>
+    <th>Delete</th>
+</tr>
 
-        <label>District</label>
-        <input type="text" name="district" value="{{ driver.district }}" required>
+{% for row in data %}
+<tr>
+    <td>{{row.name}}</td>
+    <td>{{row.district}}</td>
+    <td>{{row.division}}</td>
+    <td>{{row.town}}</td>
+    <td>{{row.phone}}</td>
+    <td>{{row.truck_name}}</td>
+    <td>{{row.image1}}</td>
+    <td>{{row.image2}}</td>
+    <td>{{row.image3}}</td>
 
-        <label>Town</label>
-        <input type="text" name="town" value="{{ driver.town }}" required>
+    <td>
+        <a href="{{ url_for('edit_driver', driver_id=row.id) }}">
+            <button type="button">Edit</button>
+        </a>
+    </td>
 
-        <label>Phone</label>
-        <input type="text" name="phone" value="{{ driver.phone }}" required>
+    <td>
+        <form method="POST"
+              action="{{ url_for('delete_driver', driver_id=row.id) }}"
+              onsubmit="return confirm('Are you sure you want to delete this driver?');">
 
-        <label>Truck Name</label>
-        <input type="text" name="truck_name" value="{{ driver.truck_name }}" required>
+            <button type="submit" style="background:red;color:white;">
+                Delete
+            </button>
 
-        <label>Location</label>
-        <input type="text" name="location" value="{{ driver.location or '' }}">
+        </form>
+    </td>
 
-        <label>Image 1 (leave blank to keep current)</label>
-        {% if driver.image1 %}
-            <img class="current-img" src="{{ driver.image1 }}" alt="current 1">
-        {% endif %}
-        <input type="file" name="image1" accept="image/*">
+</tr>
+{% endfor %}
 
-        <label>Image 2 (leave blank to keep current)</label>
-        {% if driver.image2 %}
-            <img class="current-img" src="{{ driver.image2 }}" alt="current 2">
-        {% endif %}
-        <input type="file" name="image2" accept="image/*">
+</table>
 
-        <label>Image 3 (leave blank to keep current)</label>
-        {% if driver.image3 %}
-            <img class="current-img" src="{{ driver.image3 }}" alt="current 3">
-        {% endif %}
-        <input type="file" name="image3" accept="image/*">
+<br>
+<a href="/images">View Real Images</a>
 
-        <button type="submit">Save Changes</button>
-    </form>
 </body>
 </html>
+```
