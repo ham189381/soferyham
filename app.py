@@ -596,6 +596,150 @@ def registereddrivers():
     conn.close()
     return render_template("registereddriversview.html", data=data)
 
+
+
+
+
+
+
+# -----------------------------------------
+# EDIT REGISTERED DRIVER
+# -----------------------------------------
+
+@app.route("/edit_driver/<int:driver_id>", methods=["GET", "POST"])
+def edit_driver(driver_id):
+
+    conn = get_db_connection()
+    cursor = conn.cursor()
+
+    try:
+        if request.method == "POST":
+
+            name = request.form["name"]
+            district = request.form["district"]
+            town = request.form["town"]
+            phone = request.form["phone"]
+            truck_name = request.form["truck_name"]
+            location = request.form["location"]
+
+            # Get existing images first
+            cursor.execute("""
+                SELECT image1, image2, image3
+                FROM drivers
+                WHERE id = %s
+            """, (driver_id,))
+
+            old = cursor.fetchone()
+
+            if not old:
+                return "Driver not found", 404
+
+            url1, url2, url3 = old
+
+            # Only replace an image if a new one is uploaded
+            image1 = request.files.get("image1")
+            image2 = request.files.get("image2")
+            image3 = request.files.get("image3")
+
+            if image1 and image1.filename:
+                url1 = save_image(image1, f"driver_{driver_id}_1")
+
+            if image2 and image2.filename:
+                url2 = save_image(image2, f"driver_{driver_id}_2")
+
+            if image3 and image3.filename:
+                url3 = save_image(image3, f"driver_{driver_id}_3")
+
+            cursor.execute("""
+                UPDATE drivers
+                SET name = %s,
+                    district = %s,
+                    town = %s,
+                    phone = %s,
+                    truck_name = %s,
+                    location = %s,
+                    image1 = %s,
+                    image2 = %s,
+                    image3 = %s
+                WHERE id = %s
+            """, (
+                name, district, town, phone,
+                truck_name, location,
+                url1, url2, url3, driver_id
+            ))
+
+            conn.commit()
+
+            return redirect(url_for("registereddrivers"))
+
+        # Display existing driver information
+        cursor.execute("""
+            SELECT * FROM drivers WHERE id = %s
+        """, (driver_id,))
+
+        row = cursor.fetchone()
+
+        if not row:
+            return "Driver not found", 404
+
+        columns = [desc[0] for desc in cursor.description]
+        driver = dict(zip(columns, row))
+
+        return render_template(
+            "edit_driver.html",
+            driver=driver
+        )
+
+    except Exception as e:
+        conn.rollback()
+        print("Driver update error:", e)
+        return f"Error updating driver: {str(e)}", 500
+
+    finally:
+        cursor.close()
+        conn.close()
+
+
+# -----------------------------------------
+# DELETE REGISTERED DRIVER
+# -----------------------------------------
+
+@app.route("/delete_driver/<int:driver_id>", methods=["POST"])
+def delete_driver(driver_id):
+
+    conn = get_db_connection()
+    cursor = conn.cursor()
+
+    try:
+        cursor.execute("""
+            DELETE FROM drivers
+            WHERE id = %s
+            RETURNING id
+        """, (driver_id,))
+
+        deleted = cursor.fetchone()
+
+        if not deleted:
+            return "Driver not found", 404
+
+        conn.commit()
+
+        return redirect(url_for("registereddrivers"))
+
+    except Exception as e:
+        conn.rollback()
+        print("Driver deletion error:", e)
+        return f"Error deleting driver: {str(e)}", 500
+
+    finally:
+        cursor.close()
+        conn.close()
+
+
+
+
+
+
 @app.route("/alldrivers")
 def alldrivers():
     conn = get_db_connection()
