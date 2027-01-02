@@ -1,65 +1,62 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Admin – Manage Drivers</title>
+    <title>Edit Driver</title>
     <style>
-        body { font-family: Arial, sans-serif; margin: 20px; }
-        table { width: 100%; border-collapse: collapse; }
-        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
-        th { background: #075b2b; color: #fff; }
-        tr:nth-child(even) { background: #f4f4f4; }
-        .btn { padding: 6px 12px; text-decoration: none; border-radius: 4px; color: #fff; font-size: 0.9rem; }
-        .btn-edit { background: #1a73e8; }
-        .btn-delete { background: #d93025; border: none; cursor: pointer; }
-        .actions { display: flex; gap: 6px; }
-        img.thumb { width: 50px; height: 50px; object-fit: cover; border-radius: 4px; }
+        body { font-family: Arial, sans-serif; margin: 20px; max-width: 700px; }
+        label { display: block; margin-top: 12px; font-weight: bold; }
+        input[type="text"], input[type="file"] { width: 100%; padding: 8px; margin-top: 4px; }
+        button { margin-top: 18px; padding: 10px 20px; background: #075b2b;
+                 color: #fff; border: none; border-radius: 4px; cursor: pointer; }
+        .current-img { width: 80px; height: 80px; object-fit: cover;
+                       border-radius: 6px; margin-top: 6px; }
     </style>
 </head>
 <body>
-    <h1>Manage Registered Drivers</h1>
-    <p><a href="{{ url_for('home') }}">← Back to site</a></p>
+    <h1>Edit Driver: {{ driver.name }}</h1>
+    <p><a href="{{ url_for('admin_drivers') }}">← Back to drivers</a></p>
 
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th><th>Photo</th><th>Name</th><th>District</th>
-                <th>Town</th><th>Phone</th><th>Truck</th><th>Actions</th>
-            </tr>
-        </thead>
-        <tbody>
-        {% for d in drivers %}
-            <tr>
-                <td>{{ d.id }}</td>
-                <td>
-                    {% if d.image1 %}
-                        <img class="thumb" src="{{ d.image1 }}" alt="driver">
-                    {% else %}
-                        —
-                    {% endif %}
-                </td>
-                <td>{{ d.name }}</td>
-                <td>{{ d.district }}</td>
-                <td>{{ d.town }}</td>
-                <td>{{ d.phone }}</td>
-                <td>{{ d.truck_name }}</td>
-                <td>
-                    <div class="actions">
-                        <a class="btn btn-edit"
-                           href="{{ url_for('admin_edit_driver', driver_id=d.id) }}">
-                           Edit
-                        </a>
-                        <form method="POST"
-                              action="{{ url_for('admin_delete_driver', driver_id=d.id) }}"
-                              onsubmit="return confirm('Delete driver {{ d.name }}? This cannot be undone.');">
-                            <button type="submit" class="btn btn-delete">Delete</button>
-                        </form>
-                    </div>
-                </td>
-            </tr>
-        {% else %}
-            <tr><td colspan="8">No drivers registered yet.</td></tr>
-        {% endfor %}
-        </tbody>
-    </table>
+    <form method="POST"
+          action="{{ url_for('admin_edit_driver', driver_id=driver.id) }}"
+          enctype="multipart/form-data">
+
+        <label>Name</label>
+        <input type="text" name="name" value="{{ driver.name }}" required>
+
+        <label>District</label>
+        <input type="text" name="district" value="{{ driver.district }}" required>
+
+        <label>Town</label>
+        <input type="text" name="town" value="{{ driver.town }}" required>
+
+        <label>Phone</label>
+        <input type="text" name="phone" value="{{ driver.phone }}" required>
+
+        <label>Truck Name</label>
+        <input type="text" name="truck_name" value="{{ driver.truck_name }}" required>
+
+        <label>Location</label>
+        <input type="text" name="location" value="{{ driver.location or '' }}">
+
+        <label>Image 1 (leave blank to keep current)</label>
+        {% if driver.image1 %}
+            <img class="current-img" src="{{ driver.image1 }}" alt="current 1">
+        {% endif %}
+        <input type="file" name="image1" accept="image/*">
+
+        <label>Image 2 (leave blank to keep current)</label>
+        {% if driver.image2 %}
+            <img class="current-img" src="{{ driver.image2 }}" alt="current 2">
+        {% endif %}
+        <input type="file" name="image2" accept="image/*">
+
+        <label>Image 3 (leave blank to keep current)</label>
+        {% if driver.image3 %}
+            <img class="current-img" src="{{ driver.image3 }}" alt="current 3">
+        {% endif %}
+        <input type="file" name="image3" accept="image/*">
+
+        <button type="submit">Save Changes</button>
+    </form>
 </body>
 </html>
